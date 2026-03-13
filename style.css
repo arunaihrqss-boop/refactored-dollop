@@ -1,0 +1,226 @@
+/* === RESET === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === BASE === */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f0ede8;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+/* === HEADER / NAV === */
+.header {
+  background-color: #1a1a1a;
+  padding: 16px 40px;
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav__link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+}
+
+.nav__link:hover {
+  opacity: 0.7;
+}
+
+/* === HERO === */
+.hero {
+  padding: 60px 40px 40px;
+}
+
+.hero__title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.1;
+}
+
+/* === GALLERY === */
+.gallery {
+  padding: 20px 40px 60px;
+}
+
+/* FLEXBOX LAYOUT — главное требование задания */
+.gallery__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+}
+
+.gallery__item {
+  /* 3 в ряд с учётом gap */
+  flex: 0 0 calc((100% - 40px) / 3);
+}
+
+/* === CARD === */
+.card {
+  position: relative;
+  overflow: hidden;
+  background-color: #2a2a2a;
+  cursor: pointer;
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card__image {
+  transform: scale(1.04);
+}
+
+/* === OVERLAY — затемнение через rgba === */
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0);   /* прозрачный по умолчанию */
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 20px;
+  transition: background-color 0.35s ease;
+  pointer-events: none; /* чтобы кнопки кликались сквозь overlay */
+}
+
+.card:hover .card__overlay {
+  background-color: rgba(0, 0, 0, 0.6);  /* затемнение при наведении */
+}
+
+/* Текст на затемнённой карточке */
+.card__text {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s;
+}
+
+.card:hover .card__text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === ACTIONS — лайк и избранное (не затемняются!) === */
+.card__actions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;  /* выше overlay */
+}
+
+.card__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: none;
+  border-radius: 50px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: white;
+  font-size: 13px;
+  font-family: inherit;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.card__btn:hover {
+  background-color: rgba(0, 0, 0, 0.75);
+  transform: scale(1.1);
+}
+
+/* Лайк — при активации становится красным */
+.card__btn--like.active svg path {
+  fill: #e74c3c;
+  stroke: #e74c3c;
+}
+
+.card__btn--like.active {
+  background-color: rgba(231, 76, 60, 0.3);
+}
+
+/* Избранное — при активации становится жёлтым */
+.card__btn--save.active svg path {
+  fill: #f1c40f;
+  stroke: #f1c40f;
+}
+
+.card__btn--save.active {
+  background-color: rgba(241, 196, 15, 0.3);
+}
+
+.card__count {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* === CARD TITLE (под картиной) === */
+.card__title {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #1a1a1a;
+  background-color: #f0ede8;
+  line-height: 1.4;
+}
+
+/* === FOOTER === */
+.footer {
+  background-color: #1a1a1a;
+  padding: 30px 40px;
+  text-align: center;
+}
+
+.footer__text {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+}
+
+.footer__name {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .gallery__item {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 580px) {
+  .gallery__item {
+    flex: 0 0 100%;
+  }
+
+  .hero__title {
+    font-size: 32px;
+  }
+
+  .gallery {
+    padding: 20px 16px 40px;
+  }
+
+  .header {
+    padding: 16px 16px;
+  }
+}
